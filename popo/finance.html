@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الإدارة المالية — لوحة مالك العمل</title>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body data-theme="dark">
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">لوحة المالك<br><span class="muted">Business Owner</span></div>
+      <nav>
+        <a href="index.html" class="nav-item">🏠 الرئيسية</a>
+        <a href="stores.html" class="nav-item">🏪 المتاجر</a>
+        <a href="offers.html" class="nav-item">🎫 العروض</a>
+        <a class="nav-item active">💰 المالية</a>
+        <a href="moderation.html" class="nav-item">🛡️ المراجعة</a>
+        <a href="settings.html" class="nav-item">⚙️ الإعدادات</a>
+      </nav>
+      <div class="sidebar-foot">مرحبًا، المالك | تحكم كامل</div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main">
+      <header class="topbar">
+        <div class="search"><input type="text" placeholder="ابحث عن عملية مالية أو متجر..." /></div>
+        <div class="top-actions">
+          <button id="notifications">🔔 3</button>
+          <button id="profile">👤</button>
+          <button id="theme-toggle">🌙 / ☀️</button>
+        </div>
+      </header>
+
+      <section class="page active">
+        <h1>ملخص الإدارة المالية</h1>
+
+        <!-- KPIs مالية -->
+        <div class="kpi-row">
+          <div class="card kpi">
+            <div class="kpi-title">الإيرادات الشهرية</div>
+            <div class="kpi-value">120,000 ج.م</div>
+            <div class="kpi-meta">هذا الشهر</div>
+          </div>
+          <div class="card kpi">
+            <div class="kpi-title">العمولات المكتسبة</div>
+            <div class="kpi-value">18,500 ج.م</div>
+            <div class="kpi-meta">هذا الشهر</div>
+          </div>
+          <div class="card kpi">
+            <div class="kpi-title">العمليات المنجزة</div>
+            <div class="kpi-value">142</div>
+            <div class="kpi-meta">هذا الشهر</div>
+          </div>
+        </div>
+
+        <!-- جدول مالي -->
+        <div class="card table-card">
+          <table>
+            <thead>
+              <tr>
+                <th>تاريخ</th>
+                <th>المتجر</th>
+                <th>قيمة العرض</th>
+                <th>% العمولة</th>
+                <th>قيمة العمولة</th>
+                <th>حالة التحويل</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>01/12/2025</td>
+                <td>متجر المستقبل</td>
+                <td>2000 ج.م</td>
+                <td>10%</td>
+                <td>200 ج.م</td>
+                <td>تم التحويل</td>
+              </tr>
+              <tr>
+                <td>03/12/2025</td>
+                <td>كافيه السعادة</td>
+                <td>1500 ج.م</td>
+                <td>12%</td>
+                <td>180 ج.م</td>
+                <td>قيد المعالجة</td>
+              </tr>
+              <tr>
+                <td>05/12/2025</td>
+                <td>أجهزة التقنية</td>
+                <td>3000 ج.م</td>
+                <td>8%</td>
+                <td>240 ج.م</td>
+                <td>تم التحويل</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- رسم بياني مصغر -->
+        <div class="panel-row">
+          <div class="card panel">
+            <h3>نمو الإيرادات حسب المتاجر</h3>
+            <canvas id="chart-finance-mini" width="400" height="150"></canvas>
+          </div>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="scripts/app.js"></script>
+  <script src="scripts/business_owner.js"></script>
+  <script>
+    // رسم بياني مصغر للإيرادات
+    const ctxFinance = document.getElementById('chart-finance-mini').getContext('2d');
+    const chartFinanceMini = new Chart(ctxFinance, {
+      type: 'line',
+      data: {
+        labels: ['01/12','02/12','03/12','04/12','05/12'],
+        datasets: [{
+          label: 'الإيرادات',
+          data: [2000, 5000, 6500, 9000, 3000],
+          borderColor: '#8b5cf6',
+          backgroundColor: 'rgba(139,92,246,0.2)',
+          fill: true,
+          tension: 0.3
+        }]
+      },
+      options: {
+        responsive:true,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true } }
+      }
+    });
+  </script>
+</body>
+</html>

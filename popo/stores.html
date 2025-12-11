@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المتاجر — لوحة مالك العمل</title>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body data-theme="dark">
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">لوحة المالك<br><span class="muted">Business Owner</span></div>
+      <nav>
+        <a href="index.html" class="nav-item">🏠 الرئيسية</a>
+        <a class="nav-item active">🏪 المتاجر</a>
+        <a href="offers.html" class="nav-item">🎫 العروض</a>
+        <a href="finance.html" class="nav-item">💰 المالية</a>
+        <a href="moderation.html" class="nav-item">🛡️ المراجعة</a>
+        <a href="settings.html" class="nav-item">⚙️ الإعدادات</a>
+      </nav>
+      <div class="sidebar-foot">مرحبًا، المالك | تحكم كامل</div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main">
+      <header class="topbar">
+        <div class="search"><input type="text" placeholder="ابحث عن متجر..." /></div>
+        <div class="top-actions">
+          <button id="notifications">🔔 3</button>
+          <button id="profile">👤</button>
+          <button id="theme-toggle">🌙 / ☀️</button>
+        </div>
+      </header>
+
+      <section class="page active">
+        <h1>قائمة المتاجر</h1>
+
+        <!-- KPIs للمتاجر -->
+        <div class="kpi-row">
+          <div class="card kpi">
+            <div class="kpi-title">إجمالي المتاجر</div>
+            <div class="kpi-value">12</div>
+            <div class="kpi-meta">نشطة</div>
+          </div>
+          <div class="card kpi">
+            <div class="kpi-title">متاجر جديدة</div>
+            <div class="kpi-value">3</div>
+            <div class="kpi-meta">هذا الشهر</div>
+          </div>
+          <div class="card kpi">
+            <div class="kpi-title">المتاجر المعلقة</div>
+            <div class="kpi-value">2</div>
+            <div class="kpi-meta">تحتاج مراجعة</div>
+          </div>
+        </div>
+
+        <!-- جدول المتاجر -->
+        <div class="card table-card">
+          <table>
+            <thead>
+              <tr>
+                <th>اسم المتجر</th>
+                <th>المالك</th>
+                <th>التصنيف</th>
+                <th>المحافظة</th>
+                <th>الحالة</th>
+                <th>إجمالي العمليات</th>
+                <th>إجراء</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>متجر المستقبل</td>
+                <td>أحمد علي</td>
+                <td>ملابس</td>
+                <td>القاهرة</td>
+                <td>نشط</td>
+                <td>45</td>
+                <td>
+                  <button class="btn accept">عرض</button>
+                  <button class="btn reject">حظر</button>
+                </td>
+              </tr>
+              <tr>
+                <td>كافيه السعادة</td>
+                <td>منى سامي</td>
+                <td>كافيه</td>
+                <td>الإسكندرية</td>
+                <td>نشط</td>
+                <td>32</td>
+                <td>
+                  <button class="btn accept">عرض</button>
+                  <button class="btn reject">حظر</button>
+                </td>
+              </tr>
+              <tr>
+                <td>أجهزة التقنية</td>
+                <td>محمد حسين</td>
+                <td>إلكترونيات</td>
+                <td>الجيزة</td>
+                <td>معلق</td>
+                <td>0</td>
+                <td>
+                  <button class="btn accept">مراجعة</button>
+                  <button class="btn reject">رفض</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- رسم بياني مصغر -->
+        <div class="panel-row">
+          <div class="card panel">
+            <h3>أداء المتاجر حسب العمليات</h3>
+            <canvas id="chart-stores-mini" width="400" height="150"></canvas>
+          </div>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="scripts/app.js"></script>
+  <script src="scripts/business_owner.js"></script>
+  <script>
+    // رسم بياني مصغر للمتاجر
+    const ctxStores = document.getElementById('chart-stores-mini').getContext('2d');
+    const chartStoresMini = new Chart(ctxStores, {
+      type: 'bar',
+      data: {
+        labels: ['متجر المستقبل', 'كافيه السعادة', 'أجهزة التقنية'],
+        datasets: [{
+          label: 'عدد العمليات',
+          data: [45, 32, 0],
+          backgroundColor: ['#8b5cf6','#7c3aed','#a78bfa'],
+        }]
+      },
+      options: {
+        responsive:true,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true } }
+      }
+    });
+  </script>
+</body>
+</html>

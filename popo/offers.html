@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>العروض — لوحة مالك العمل</title>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body data-theme="dark">
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">لوحة المالك<br><span class="muted">Business Owner</span></div>
+      <nav>
+        <a href="index.html" class="nav-item">🏠 الرئيسية</a>
+        <a href="stores.html" class="nav-item">🏪 المتاجر</a>
+        <a class="nav-item active">🎫 العروض</a>
+        <a href="finance.html" class="nav-item">💰 المالية</a>
+        <a href="moderation.html" class="nav-item">🛡️ المراجعة</a>
+        <a href="settings.html" class="nav-item">⚙️ الإعدادات</a>
+      </nav>
+      <div class="sidebar-foot">مرحبًا، المالك | تحكم كامل</div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main">
+      <header class="topbar">
+        <div class="search"><input type="text" placeholder="ابحث عن عرض أو متجر..." /></div>
+        <div class="top-actions">
+          <button id="notifications">🔔 3</button>
+          <button id="profile">👤</button>
+          <button id="theme-toggle">🌙 / ☀️</button>
+        </div>
+      </header>
+
+      <section class="page active">
+        <h1>العروض الحالية</h1>
+
+        <!-- KPIs للعروض -->
+        <div class="kpi-row">
+          <div class="card kpi">
+            <div class="kpi-title">إجمالي العروض</div>
+            <div class="kpi-value">18</div>
+            <div class="kpi-meta">نشطة</div>
+          </div>
+          <div class="card kpi">
+            <div class="kpi-title">العروض المنتهية</div>
+            <div class="kpi-value">4</div>
+            <div class="kpi-meta">هذا الشهر</div>
+          </div>
+          <div class="card kpi">
+            <div class="kpi-title">العروض المعلقة</div>
+            <div class="kpi-value">2</div>
+            <div class="kpi-meta">تحتاج مراجعة</div>
+          </div>
+        </div>
+
+        <!-- جدول العروض -->
+        <div class="card table-card">
+          <table>
+            <thead>
+              <tr>
+                <th>صورة</th>
+                <th>عنوان العرض</th>
+                <th>المتجر</th>
+                <th>تاريخ البداية</th>
+                <th>تاريخ الانتهاء</th>
+                <th>الحالة</th>
+                <th>إجراء</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><img src="images/offer1.jpg" alt="عرض" width="60"></td>
+                <td>خصم 20% على الملابس</td>
+                <td>متجر المستقبل</td>
+                <td>01/12/2025</td>
+                <td>15/12/2025</td>
+                <td>نشط</td>
+                <td>
+                  <button class="btn accept">عرض</button>
+                  <button class="btn reject">حظر</button>
+                </td>
+              </tr>
+              <tr>
+                <td><img src="images/offer2.jpg" alt="عرض" width="60"></td>
+                <td>قهوة مجانية عند الطلب الثاني</td>
+                <td>كافيه السعادة</td>
+                <td>05/12/2025</td>
+                <td>20/12/2025</td>
+                <td>نشط</td>
+                <td>
+                  <button class="btn accept">عرض</button>
+                  <button class="btn reject">حظر</button>
+                </td>
+              </tr>
+              <tr>
+                <td><img src="images/offer3.jpg" alt="عرض" width="60"></td>
+                <td>خصم 10% على الإلكترونيات</td>
+                <td>أجهزة التقنية</td>
+                <td>02/12/2025</td>
+                <td>16/12/2025</td>
+                <td>معلق</td>
+                <td>
+                  <button class="btn accept">مراجعة</button>
+                  <button class="btn reject">رفض</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- رسم بياني مصغر للعروض -->
+        <div class="panel-row">
+          <div class="card panel">
+            <h3>العروض حسب المتاجر</h3>
+            <canvas id="chart-offers-mini" width="400" height="150"></canvas>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="scripts/app.js"></script>
+  <script src="scripts/business_owner.js"></script>
+  <script>
+    // رسم بياني مصغر للعروض
+    const ctxOffers = document.getElementById('chart-offers-mini').getContext('2d');
+    const chartOffersMini = new Chart(ctxOffers, {
+      type: 'bar',
+      data: {
+        labels: ['متجر المستقبل','كافيه السعادة','أجهزة التقنية'],
+        datasets: [{
+          label: 'عدد العروض',
+          data: [5,7,6],
+          backgroundColor: ['#8b5cf6','#7c3aed','#a78bfa'],
+        }]
+      },
+      options: {
+        responsive:true,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true } }
+      }
+    });
+  </script>
+</body>
+</html>

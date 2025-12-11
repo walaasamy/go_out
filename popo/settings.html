@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الإعدادات — لوحة مالك العمل</title>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body data-theme="dark">
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">لوحة المالك<br><span class="muted">Business Owner</span></div>
+      <nav>
+        <a href="index.html" class="nav-item">🏠 الرئيسية</a>
+        <a href="stores.html" class="nav-item">🏪 المتاجر</a>
+        <a href="offers.html" class="nav-item">🎫 العروض</a>
+        <a href="finance.html" class="nav-item">💰 المالية</a>
+        <a href="moderation.html" class="nav-item">🛡️ المراجعة</a>
+        <a class="nav-item active">⚙️ الإعدادات</a>
+      </nav>
+      <div class="sidebar-foot">مرحبًا، المالك | تحكم كامل</div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main">
+      <header class="topbar">
+        <div class="search"><input type="text" placeholder="ابحث في الإعدادات..." /></div>
+        <div class="top-actions">
+          <button id="notifications">🔔 3</button>
+          <button id="profile">👤</button>
+          <button id="theme-toggle">🌙 / ☀️</button>
+        </div>
+      </header>
+
+      <section class="page active">
+        <h1>الإعدادات والسياسات</h1>
+
+        <!-- KPIs بسيطة -->
+        <div class="kpi-row">
+          <div class="card kpi">
+            <div class="kpi-title">عدد السياسات المفعلة</div>
+            <div class="kpi-value">12</div>
+            <div class="kpi-meta">تشمل المحتوى والإعلانات</div>
+          </div>
+          <div class="card kpi">
+            <div class="kpi-title">عدد الصلاحيات</div>
+            <div class="kpi-value">5</div>
+            <div class="kpi-meta">إدارة المستخدمين</div>
+          </div>
+        </div>
+
+        <!-- جدول السياسات -->
+        <div class="card table-card">
+          <table>
+            <thead>
+              <tr>
+                <th>السياسة</th>
+                <th>الوصف</th>
+                <th>الحالة</th>
+                <th>إجراء</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>مراجعة المحتوى</td>
+                <td>التحقق من جميع المنشورات قبل النشر</td>
+                <td>مفعلة</td>
+                <td><button class="btn small">تعديل</button></td>
+              </tr>
+              <tr>
+                <td>حظر الإعلانات المخالفة</td>
+                <td>إيقاف أي إعلان مخالف للمعايير</td>
+                <td>مفعلة</td>
+                <td><button class="btn small">تعديل</button></td>
+              </tr>
+              <tr>
+                <td>صلاحيات المستخدمين</td>
+                <td>إدارة أدوار الحسابات والصلاحيات</td>
+                <td>مفعلة</td>
+                <td><button class="btn small">تعديل</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- رسم بياني مصغر لتوزيع السياسات -->
+        <div class="panel-row">
+          <div class="card panel">
+            <h3>نسبة السياسات المفعلة مقابل الموقوفة</h3>
+            <canvas id="chart-settings" width="400" height="150"></canvas>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="scripts/app.js"></script>
+  <script src="scripts/business_owner.js"></script>
+  <script>
+    const ctxSettings = document.getElementById('chart-settings').getContext('2d');
+    const chartSettings = new Chart(ctxSettings, {
+      type: 'doughnut',
+      data: {
+        labels: ['مفعلة', 'موقوفة'],
+        datasets: [{
+          data: [12, 3],
+          backgroundColor: ['#8b5cf6', '#e74c3c'],
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { position: 'bottom' } }
+      }
+    });
+  </script>
+</body>
+</html>
